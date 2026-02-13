@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            font-family: 'Comic Sans MS', 'cursive', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            user-select: none;
+            animation: float 5s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin: 20px 0;
+            text-align: center;
+            padding: 0 20px;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 250px; /* Increased height to accommodate growing button */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s;
+            position: absolute;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            transform: translate(-90px, 0); 
+            z-index: 15;
+        }
+
+        #noBtn {
+            background-color: #ff8fa3;
+            color: white;
+            transform: translate(90px, 0);
+            z-index: 10;
+        }
+
+        .gif-container img {
+            border-radius: 20px;
+            width: 200px;
+            height: auto;
+            z-index: 10;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gif-container">
+        <img id="mainGif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmVyYzl6aG82ZWdyNGhucXI2b2tzeDk1cThzc2V2OHEzNmd3Ynl1NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/0OgdJVNjbcIifqSb7U/giphy.gif" alt="cute bear">
+    </div>
+
+    <h1 id="question">Hey Chitti neku oo vishayam chepali <br>Will you be my Valentine? ❤️</h1>
+
+    <div class="container" id="buttonContainer">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        // --- Floating Hearts Background Effect ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const mainGif = document.getElementById('mainGif');
+        const buttonContainer = document.getElementById('buttonContainer');
+
+        let yesScale = 1;
+        let noIndex = 0;
+
+        // Array of messages for the No button
+        const noMessages = [
+            "No", 
+            "Are you sure🥺?",  
+            "Think again😡", 
+            "Last chance😒", 
+            "Surely not😤?", 
+            "You're breaking my heart 💔", 
+            "Say yes 🫣", 
+            "Please? ❤️"
+        ];
+
+        // --- "No" Button Logic ---
+        noBtn.addEventListener('click', () => {
+            noIndex++;
+            
+            if (noIndex < noMessages.length) {
+                // Change the text of the button
+                noBtn.innerText = noMessages[noIndex];
+                
+                // Make the Yes button grow bigger
+                yesScale += 0.4;
+                yesBtn.style.transform = `translate(-90px, 0) scale(${yesScale})`;
+                
+                // Slightly move the No button to the right to make room for growing Yes button
+                let currentNoTranslate = 90 + (noIndex * 10);
+                noBtn.style.transform = `translate(${currentNoTranslate}px, 0)`;
+            } else {
+                // When messages run out, hide the "No" button
+                noBtn.style.display = 'none';
+                alert("No more 'No' options! You have to say Yes now! 😂❤️");
+            }
+        });
+
+        // --- "Yes" Button Logic ---
+        yesBtn.addEventListener('click', () => {
+            // Update the text to your 3-line message
+            question.innerHTML = "Yayy I know that🥳<br>You have no option...😎<br>Happy valentine my past, present and future🌹 <br>Chitti na Bul Bul Chitti… Chitti Naa Chul Bul Chitti❤️";
+            
+            question.style.fontSize = "1.4rem"; 
+            question.style.lineHeight = "1.6"; 
+            
+            // Switch to the celebrating bear GIF
+            mainGif.src = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDE3OGRiaWs3b2x5anY4b2lpN3RsNWhrMHRqdDZ4NGF5djg2emR4ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KmxmoHUGPDjfQXqGgv/giphy.gif";
+            
+            // Hide the buttons
+            buttonContainer.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
